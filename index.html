@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- AYUSH SkillBridge PROTOTYPE - one HTML page, the JS shows/hides the "screens" -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AYUSH SkillBridge Portal</title>
+  <!-- Bootstrap CSS (ready-made styles for buttons, cards, tables, grid) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: ROLE SELECTION & LOGIN ==================== -->
+  <div id="loginPage" class="login-bg d-flex align-items-center justify-content-center">
+    <div class="card login-card shadow">
+      <div class="card-body p-4">
+        <h3 class="text-center text-success fw-bold">AYUSH SkillBridge</h3>
+        <p class="text-center text-muted">Education meets Industry</p>
+
+        <!-- Step 1: choose role (btn-check = radio buttons that look like buttons) -->
+        <label class="form-label fw-bold">1. Select your role</label>
+        <div class="btn-group w-100 mb-3">
+          <input type="radio" class="btn-check" name="role" id="roleStudent" value="student" checked>
+          <label class="btn btn-outline-success" for="roleStudent">🎓 Student</label>
+          <input type="radio" class="btn-check" name="role" id="roleAcademician" value="academician">
+          <label class="btn btn-outline-success" for="roleAcademician">👩‍🏫 Academician</label>
+          <input type="radio" class="btn-check" name="role" id="roleIndustry" value="industry">
+          <label class="btn btn-outline-success" for="roleIndustry">🏢 Industry</label>
+        </div>
+
+        <!-- Step 2: login details -->
+        <label class="form-label fw-bold" for="username">2. Login</label>
+        <input type="text" id="username" class="form-control mb-2" placeholder="Username">
+        <input type="password" id="password" class="form-control mb-2" placeholder="Password" autocomplete="new-password">
+        <button id="loginBtn" class="btn btn-success w-100">Login</button>
+
+        <!-- JS shows error messages here -->
+        <div id="loginMsg" class="mt-3"></div>
+        <p class="small text-muted text-center mb-0">Demo password for everyone: <strong>skill123</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP (hidden until login) ==================== -->
+  <div id="appPage" class="d-none">
+
+    <!-- Top bar -->
+    <nav class="navbar navbar-dark bg-success">
+      <div class="container-fluid">
+        <span class="navbar-brand fw-bold">AYUSH SkillBridge</span>
+        <div>
+          <span id="roleBadge" class="badge bg-light text-success me-2"></span>
+          <button id="logoutBtn" class="btn btn-sm btn-outline-light">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================== STUDENT PORTAL ==================== -->
+    <div id="studentPortal" class="container py-3 d-none">
+
+      <!-- Menu: each button opens one sub-module (data-page = which page) -->
+      <ul class="nav nav-pills mb-3" id="studentMenu">
+        <li class="nav-item"><button class="nav-link" data-page="dashboard">Dashboard</button></li>
+        <li class="nav-item"><button class="nav-link" data-page="profile">Profile</button></li>
+        <li class="nav-item"><button class="nav-link" data-page="assessment">Assessment</button></li>
+        <li class="nav-item"><button class="nav-link" data-page="analysis">Skill Analysis</button></li>
+        <li class="nav-item"><button class="nav-link" data-page="recommend">Recommendations</button></li>
+        <li class="nav-item"><button class="nav-link" data-page="quiz">Daily Quiz &amp; Streak</button></li>
+        <li class="nav-item"><button class="nav-link" data-page="courses">Course Progress</button></li>
+        <li class="nav-item"><button class="nav-link" data-page="test">Monthly Test</button></li>
+        <li class="nav-item"><button class="nav-link" data-page="certificate">Certification</button></li>
+      </ul>
+
+      <!-- Each page is a div. JS shows only one at a time. -->
+      <div id="page-dashboard" class="student-page"></div>
+
+      <div id="page-profile" class="student-page d-none">
+        <h4>Student Profile</h4>
+        <div class="card"><div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="pName">Name</label>
+              <input type="text" id="pName" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pDegree">Degree</label>
+              <select id="pDegree" class="form-select"></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pBranch">Branch</label>
+              <select id="pBranch" class="form-select"></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="pGoal">Career goal</label>
+              <select id="pGoal" class="form-select"></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Skills you have (select at least one)</label>
+              <div id="pSkills" class="row"></div>
+            </div>
+          </div>
+          <button id="saveProfileBtn" class="btn btn-success mt-3">Save Profile</button>
+          <div id="profileMsg" class="mt-3"></div>
+        </div></div>
+      </div>
+
+      <div id="page-assessment" class="student-page d-none"></div>
+      <div id="page-analysis" class="student-page d-none"></div>
+      <div id="page-recommend" class="student-page d-none"></div>
+      <div id="page-quiz" class="student-page d-none"></div>
+      <div id="page-courses" class="student-page d-none"></div>
+      <div id="page-test" class="student-page d-none"></div>
+      <div id="page-certificate" class="student-page d-none"></div>
+    </div>
+
+    <!-- ==================== ACADEMICIAN DASHBOARD ==================== -->
+    <div id="academicianPortal" class="container py-3 d-none"></div>
+
+    <!-- ==================== INDUSTRY DASHBOARD ==================== -->
+    <div id="industryPortal" class="container py-3 d-none">
+      <h4>Industry Dashboard</h4>
+      <h5 class="mt-3">Skill Trends</h5>
+      <div id="industryTrends" class="card card-body mb-3"></div>
+
+      <h5>Find Talent</h5>
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <select id="fSkill" class="form-select"></select>
+        </div>
+        <div class="col-md-4">
+          <select id="fMatch" class="form-select">
+            <option value="0">Any skill match</option>
+            <option value="40">Skill match 40% or more</option>
+            <option value="60">Skill match 60% or more</option>
+            <option value="80">Skill match 80% or more</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <div class="form-check pt-2">
+            <input class="form-check-input" type="checkbox" id="fCert">
+            <label class="form-check-label" for="fCert">Certified students only</label>
+          </div>
+        </div>
+      </div>
+      <div id="industryMsg"></div>
+      <div id="industryTable" class="table-responsive"></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- data.js = all the fixed information (skills, careers, questions). script.js = the logic -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
